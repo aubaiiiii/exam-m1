@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>แนวข้อสอบเข้า ม.1 (ข้อเขียนแบบปรนัย ช่วงเช้า) • คณิต • วิทย์ • อังกฤษ • อิสลามศึกษา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #16a34a;
+            --primary-hover: #15803d;
+            --primary-light: #dcfce7;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #eef7f1 0%, #f8fafc 55%, #eff6ff 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 14px 48px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-hover);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.45rem, 3.2vw, 2rem);
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .filter-btn {
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--text-main);
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        .progress-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .q-subject {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 1.65;
+            margin: 0 0 20px;
+            color: #0f172a;
+            white-space: pre-line;
+        }
+
+        .choices {
+            display: grid;
+            gap: 12px;
+        }
+
+        .choice-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: var(--text-main);
+            font-family: 'Kanit', sans-serif;
+            font-size: 1rem;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .choice-label {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .choice-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #991b1b;
+        }
+
+        .choice-btn.wrong .choice-label {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .choice-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+            font-weight: 500;
+        }
+
+        .choice-btn.correct .choice-label {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .feedback-box {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            display: none;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+
+        .feedback-box.error {
+            display: block;
+            background: var(--danger-bg);
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .feedback-box.success {
+            display: block;
+            background: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            padding: 11px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #cbd5e1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .summary-card.show {
+            display: block;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+            color: #0f172a;
+        }
+
+        .summary-msg {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-card">
+            <div class="badge-pill">ข้อเขียนแบบปรนัย (ช่วงเช้า) • ชุด 80 ข้อ</div>
+            <h1>แนวข้อสอบเข้า ม.1 (คณิต • วิทย์ • อังกฤษ • อิสลามศึกษา)</h1>
+            <p class="subtitle">
+                ครอบคลุมพื้นฐานวิทยาศาสตร์ คณิตศาสตร์ พื้นฐานภาษาอังกฤษ (Vocabulary, Grammar, Conversation, Reading
+                &amp; Writing) และอิสลามศึกษา
+            </p>
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-subject="all">ทั้งหมด (80 ข้อ)</button>
+                <button class="filter-btn" data-subject="คณิตศาสตร์">คณิตศาสตร์ (20)</button>
+                <button class="filter-btn" data-subject="พื้นฐานวิทยาศาสตร์">พื้นฐานวิทยาศาสตร์ (20)</button>
+                <button class="filter-btn" data-subject="พื้นฐานภาษาอังกฤษ">พื้นฐานภาษาอังกฤษ (20)</button>
+                <button class="filter-btn" data-subject="อิสลามศึกษา">อิสลามศึกษา (20)</button>
+            </div>
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-meta">
+                <span id="progressText">ผ่านแล้ว 0 / 80 ข้อ (0%)</span>
+                <span id="currentIndexLabel">ข้อที่ 1 จาก 80</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+            <div class="q-top">
+                <span class="q-num" id="qNumber">ข้อที่ 1</span>
+                <span class="q-subject" id="qSubject">หมวดวิชา</span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="choices" id="choicesBox"></div>
+            <div class="feedback-box" id="feedbackBox"></div>
+
+            <div class="nav-row">
+                <button class="btn btn-secondary" id="prevBtn">← ข้อก่อนหน้า</button>
+                <button class="btn btn-primary" id="nextBtn">ข้อถัดไป →</button>
+            </div>
+        </div>
+
+        <div class="summary-card" id="summaryCard">
+            <h2 class="summary-title">🎉 ยอดเยี่ยมมาก! คุณทำครบทุกข้อในชุดนี้แล้ว</h2>
+            <p class="summary-msg">
+                ความพยายามและการทบทวนสม่ำเสมอคือกุญแจสำคัญสู่ความสำเร็จในการสอบเข้า ม.1 ขอให้ตั้งใจเรียน มั่นใจในตัวเอง
+                และขออัลลอฮฺทรงประทานความสำเร็จและความจำที่ดีในสนามสอบจริงครับ!
+            </p>
+            <button class="btn btn-primary" id="restartBtn">เริ่มทำใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // ==================== คณิตศาสตร์ (20 ข้อ) ====================
+            { subject: "คณิตศาสตร์", q: "ห.ร.ม. ของ 24, 36 และ 60 เท่ากับข้อใด", choices: ["6", "12", "18", "24"], correct: 1, explain: "ตัวหารร่วมมากของ 24, 36 และ 60 คือ 12 (24÷12=2, 36÷12=3, 60÷12=5)" },
+            { subject: "คณิตศาสตร์", q: "ค.ร.น. ของ 8, 12 และ 18 เท่ากับข้อใด", choices: ["36", "48", "72", "144"], correct: 2, explain: "ผลคูณร่วมน้อยของ 8 (2³), 12 (2²×3) และ 18 (2×3²) คือ 2³ × 3² = 8 × 9 = 72" },
+            { subject: "คณิตศาสตร์", q: "ค่าของ 3/4 + 5/6 - 1/3 ตรงกับข้อใด", choices: ["13/12", "5/4", "7/6", "3/2"], correct: 1, explain: "ทำส่วนให้เท่ากันคือ 12 จะได้ 9/12 + 10/12 - 4/12 = 15/12 ทอนเป็นอย่างต่ำได้ 5/4" },
+            { subject: "คณิตศาสตร์", q: "เสื้อราคา 450 บาท ลดราคา 20% จะต้องจ่ายเงินกี่บาท", choices: ["90 บาท", "340 บาท", "360 บาท", "380 บาท"], correct: 2, explain: "ส่วนลด 20% ของ 450 คือ 90 บาท ดังนั้นจ่ายจริง 450 - 90 = 360 บาท" },
+            { subject: "คณิตศาสตร์", q: "รูปสี่เหลี่ยมจัตุรัสมีความยาวรอบรูป 48 เซนติเมตร จะมีพื้นที่กี่ตารางเซนติเมตร", choices: ["12 ตร.ซม.", "64 ตร.ซม.", "144 ตร.ซม.", "192 ตร.ซม."], correct: 2, explain: "ด้านยาว 48 ÷ 4 = 12 ซม. พื้นที่ = 12 × 12 = 144 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "รถวิ่งด้วยความเร็วเฉลี่ย 60 กิโลเมตรต่อชั่วโมง เป็นเวลา 2 ชั่วโมง 30 นาที ได้ระยะทางเท่าใด", choices: ["120 กม.", "140 กม.", "150 กม.", "180 กม."], correct: 2, explain: "2 ชั่วโมง 30 นาที = 2.5 ชั่วโมง ระยะทาง = 60 × 2.5 = 150 กิโลเมตร" },
+            { subject: "คณิตศาสตร์", q: "ค่าของ 2.5 × 0.4 + 1.25 ตรงกับข้อใด", choices: ["1.35", "2.25", "2.35", "3.25"], correct: 1, explain: "2.5 × 0.4 = 1.00 บวกกับ 1.25 ได้ 2.25" },
+            { subject: "คณิตศาสตร์", q: "มุมภายในของรูปสามเหลี่ยมรวมกันได้กี่องศา", choices: ["90°", "180°", "270°", "360°"], correct: 1, explain: "ผลบวกของมุมภายในรูปสามเหลี่ยมใดๆ เท่ากับ 180 องศาเสมอ" },
+            { subject: "คณิตศาสตร์", q: "ถ้า 3x + 5 = 26 แล้ว x มีค่าเท่าใด", choices: ["5", "7", "9", "10.3"], correct: 1, explain: "3x = 26 - 5 = 21 ดังนั้น x = 21 ÷ 3 = 7" },
+            { subject: "คณิตศาสตร์", q: "วงกลมมีรัศมียาว 7 เซนติเมตร จะมีพื้นที่ประมาณเท่าใด (π ≈ 22/7)", choices: ["44 ตร.ซม.", "77 ตร.ซม.", "154 ตร.ซม.", "308 ตร.ซม."], correct: 2, explain: "พื้นที่วงกลม = πr² = (22/7) × 7 × 7 = 154 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "จำนวนเฉพาะที่อยู่ระหว่าง 20 ถึง 30 มีกี่จำนวน", choices: ["1 จำนวน", "2 จำนวน", "3 จำนวน", "4 จำนวน"], correct: 1, explain: "จำนวนเฉพาะระหว่าง 20–30 มี 2 จำนวน คือ 23 และ 29" },
+            { subject: "คณิตศาสตร์", q: "กล่องทรงสี่เหลี่ยมมุมฉากกว้าง 5 ซม. ยาว 8 ซม. สูง 4 ซม. มีปริมาตรเท่าใด", choices: ["80 ลบ.ซม.", "120 ลบ.ซม.", "160 ลบ.ซม.", "200 ลบ.ซม."], correct: 2, explain: "ปริมาตร = กว้าง × ยาว × สูง = 5 × 8 × 4 = 160 ลูกบาศก์เซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "อัตราส่วนของเงิน อ. ต่อ บ. เป็น 3 : 5 ถ้า บ. มีเงิน 250 บาท อ. มีเงินกี่บาท", choices: ["120 บาท", "150 บาท", "180 บาท", "416.67 บาท"], correct: 1, explain: "1 ส่วน = 250 ÷ 5 = 50 บาท ดังนั้น อ. มี 3 × 50 = 150 บาท" },
+            { subject: "คณิตศาสตร์", q: "ค่าเฉลี่ยของ 12, 15, 18, 21 และ 24 คือข้อใด", choices: ["16", "17", "18", "19"], correct: 2, explain: "ผลรวม = 90 หารด้วย 5 จำนวน ได้ค่าเฉลี่ย 18" },
+            { subject: "คณิตศาสตร์", q: "ซื้อสมุดมา 12 เล่ม ราคา 180 บาท หากซื้อ 20 เล่มในราคาเท่ากัน จะต้องจ่ายกี่บาท", choices: ["240 บาท", "270 บาท", "300 บาท", "360 บาท"], correct: 2, explain: "สมุดเล่มละ 180 ÷ 12 = 15 บาท ซื้อ 20 เล่ม = 20 × 15 = 300 บาท" },
+            { subject: "คณิตศาสตร์", q: "เศษส่วนใดมีค่ามากที่สุด", choices: ["2/3", "3/5", "5/8", "7/12"], correct: 0, explain: "2/3 ≈ 0.667, 3/5 = 0.60, 5/8 = 0.625, 7/12 ≈ 0.583 ดังนั้น 2/3 มากที่สุด" },
+            { subject: "คณิตศาสตร์", q: "รูปสามเหลี่ยมฐานยาว 10 ซม. สูง 6 ซม. มีพื้นที่กี่ตารางเซนติเมตร", choices: ["16 ตร.ซม.", "30 ตร.ซม.", "60 ตร.ซม.", "120 ตร.ซม."], correct: 1, explain: "พื้นที่สามเหลี่ยม = 1/2 × ฐาน × สูง = 0.5 × 10 × 6 = 30 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "จำนวนใดหารด้วย 9 ลงตัว", choices: ["1,234", "2,457", "3,145", "5,114"], correct: 1, explain: "ผลบวกเลขโดดของ 2,457 คือ 2 + 4 + 5 + 7 = 18 ซึ่งหารด้วย 9 ลงตัว" },
+            { subject: "คณิตศาสตร์", q: "เข็มยาวของนาฬิกาเคลื่อนที่จากเลข 12 ไปยังเลข 3 คิดเป็นมุมกี่องศา", choices: ["30°", "45°", "60°", "90°"], correct: 3, explain: "1 ช่องใหญ่ = 30° เคลื่อนที่ 3 ช่อง = 3 × 30° = 90°" },
+            { subject: "คณิตศาสตร์", q: "ผลบวกของจำนวนคู่บวก 5 จำนวนแรก คือข้อใด", choices: ["20", "25", "30", "40"], correct: 2, explain: "จำนวนคู่บวก 5 จำนวนแรกคือ 2 + 4 + 6 + 8 + 10 = 30" },
+
+            // ==================== พื้นฐานวิทยาศาสตร์ (20 ข้อ) ====================
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ส่วนใดของพืชทำหน้าที่สังเคราะห์ด้วยแสงเป็นหลัก", choices: ["ราก", "ลำต้น", "ใบ", "ดอก"], correct: 2, explain: "ใบมีคลอโรฟิลล์ช่วยดูดซับพลังงานแสงเพื่อสร้างอาหาร (สังเคราะห์ด้วยแสง)" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "แก๊สใดที่พืชใช้เป็นวัตถุดิบในการสังเคราะห์ด้วยแสง", choices: ["ออกซิเจน", "คาร์บอนไดออกไซด์", "ไนโตรเจน", "ไฮโดรเจน"], correct: 1, explain: "พืชดูดแก๊สคาร์บอนไดออกไซด์ร่วมกับน้ำและแสง เพื่อสร้างน้ำตาลและคายแก๊สออกซิเจน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สัตว์ในข้อใดเป็นสัตว์เลือดอุ่นและเลี้ยงลูกด้วยนม", choices: ["ค้างคาว", "จระเข้", "กบ", "ปลาฉลาม"], correct: 0, explain: "ค้างคาวเป็นสัตว์เลี้ยงลูกด้วยนมชนิดเดียวที่บินได้จริง ส่วนจระเข้ กบ และปลาฉลามเป็นสัตว์เลือดเย็น" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเปลี่ยนสถานะจากของเหลวเป็นแก๊สที่ผิวหน้าของของเหลวเรียกว่าอะไร", choices: ["การหลอมเหลว", "การระเหย", "การควบแน่น", "การระเหิด"], correct: 1, explain: "การระเหยเกิดขึ้นช้าๆ ที่ผิวหน้าของของเหลวที่อุณหภูมิใดๆ" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเปลี่ยนสถานะจากของแข็งเป็นแก๊สโดยไม่ผ่านของเหลวเรียกว่าอะไร", choices: ["การระเหิด", "การแข็งตัว", "การควบแน่น", "การละลาย"], correct: 0, explain: "ตัวอย่างการระเหิด เช่น ลูกเหม็น หรือน้ำแข็งแห้ง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "แรงโน้มถ่วงของโลกมีทิศทางไปทางใด", choices: ["ขึ้นด้านบน", "เข้าสู่จุดศูนย์กลางโลก", "ไปทางทิศเหนือ", "ไปทางทิศตะวันออก"], correct: 1, explain: "แรงโน้มถ่วงดึงวัตถุเข้าหาจุดศูนย์กลางของโลก ทำให้วัตถุตกลงสู่พื้น" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เสียงเดินทางผ่านตัวกลางใดได้เร็วที่สุด", choices: ["อากาศ", "น้ำ", "เหล็ก", "สุญญากาศ"], correct: 2, explain: "เสียงอาศัยตัวกลางและเดินทางผ่านของแข็ง (เช่น เหล็ก) ได้เร็วกว่าของเหลวและแก๊ส" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "อวัยวะใดทำหน้าที่สูบฉีดเลือดไปเลี้ยงทั่วร่างกาย", choices: ["ปอด", "หัวใจ", "ตับ", "ไต"], correct: 1, explain: "หัวใจทำหน้าที่สูบฉีดเลือดผ่านหลอดเลือดไปทั่วร่างกาย" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเกิดกลางวันและกลางคืนเกิดจากปรากฏการณ์ใด", choices: ["โลกโคจรรอบดวงอาทิตย์", "โลกหมุนรอบตัวเอง", "ดวงจันทร์โคจรรอบโลก", "แกนโลกเอียง"], correct: 1, explain: "โลกหมุนรอบตัวเอง 1 รอบใช้เวลาประมาณ 24 ชั่วโมง ทำให้เกิดกลางวันและกลางคืน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "วัสดุใดเป็นตัวนำความร้อนและตัวนำไฟฟ้าที่ดี", choices: ["ไม้แห้ง", "พลาสติก", "ทองแดง", "ยาง"], correct: 2, explain: "ทองแดงเป็นโลหะที่นำความร้อนและนำไฟฟ้าได้ดี" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เมฆชนิดใดที่มักทำให้เกิดฝนตกหนักหรือพายุฝนฟ้าคะนอง", choices: ["เมฆเซอร์รัส", "เมฆคิวมูโลนิมบัส", "เมฆสตราตัส", "เมฆเซอร์โรสตราตัส"], correct: 1, explain: "เมฆคิวมูโลนิมบัสมีขนาดใหญ่และสูงมาก มักทำให้เกิดฝนฟ้าคะนอง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ฟันแท้ชุดแรกของมนุษย์มักเริ่มขึ้นเมื่ออายุประมาณเท่าใด", choices: ["2–3 ปี", "6–7 ปี", "10–12 ปี", "15–18 ปี"], correct: 1, explain: "เด็กมักเริ่มผลัดฟันน้ำนมและมีฟันแท้ชุดแรกขึ้นราวอายุ 6–7 ปี" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การต่อหลอดไฟแบบใดที่เมื่อหลอดหนึ่งขาด อีกหลอดยังสว่างอยู่", choices: ["ต่ออนุกรม", "ต่อขนาน", "ต่อผสมแบบอนุกรมล้วน", "ไม่ต้องใช้สวิตช์"], correct: 1, explain: "การต่อแบบขนานแยกเส้นทางกระแสไฟฟ้า ทำให้หลอดอื่นยังทำงานได้แม้บางหลอดขาด" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สิ่งมีชีวิตใดจัดเป็นผู้ย่อยสลายอินทรียสารในระบบนิเวศ", choices: ["กวาง", "เห็ดรา", "ผักบุ้ง", "เสือ"], correct: 1, explain: "เห็ดราและแบคทีเรียย่อยสลายซากสิ่งมีชีวิตกลับเป็นแร่ธาตุสู่ดิน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "หินชนิดใดเกิดจากการเย็นตัวและแข็งตัวของหินหนืด (แมกมา)", choices: ["หินอัคนี", "หินตะกอน", "หินแปร", "หินปูน"], correct: 0, explain: "หินอัคนีเกิดจากการเย็นตัวของแมกมาหรือลาวา เช่น หินแกรนิต หินบะซอลต์" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สารละลายกรดเมื่อทดสอบด้วยกระดาษลิตมัสสีน้ำเงินจะเปลี่ยนเป็นสีใด", choices: ["สีแดง", "สีน้ำเงิน", "สีม่วง", "ไม่เปลี่ยนสี"], correct: 0, explain: "กรดเปลี่ยนกระดาษลิตมัสจากสีน้ำเงินเป็นสีแดง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ดาวเคราะห์ดวงใดที่อยู่ใกล้ดวงอาทิตย์มากที่สุด", choices: ["ดาวศุกร์", "ดาวพุธ", "ดาวอังคาร", "ดาวพฤหัสบดี"], correct: 1, explain: "ลำดับดาวเคราะห์ใกล้ดวงอาทิตย์ที่สุดคือ ดาวพุธ ตามด้วยดาวศุกร์ โลก และดาวอังคาร" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "รากแก้วมีลักษณะสำคัญอย่างไร", choices: ["เป็นเส้นฝอยขนาดเท่ากันหมด", "มีรากหลักขนาดใหญ่และแตกแขนงเป็นรากแขนง", "งอกออกจากข้อของลำต้น", "ลอยอยู่บนผิวน้ำเสมอ"], correct: 1, explain: "รากแก้วพบในพืชใบเลี้ยงคู่ มีรากหลักใหญ่โคนโตและค่อยๆ เรียวเล็กลง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การปรับตัวของกระบองเพชรให้ลดการสูญเสียน้ำคือข้อใด", choices: ["มีใบกว้างและบาง", "เปลี่ยนใบเป็นหนาม", "มีรากตื้นและสั้นมาก", "ลำต้นมีสีซีดขาว"], correct: 1, explain: "หนามของกระบองเพชรคือใบที่เปลี่ยนแปลงเพื่อลดการคายน้ำในที่แห้งแล้ง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เครื่องมือใดใช้วัดแรง", choices: ["เทอร์มอมิเตอร์", "เครื่องชั่งสปริง", "บารอมิเตอร์", "ไฮโกรมิเตอร์"], correct: 1, explain: "เครื่องชั่งสปริงใช้วัดขนาดของแรงในหน่วยนิวตัน (N)" },
+
+            // ==================== พื้นฐานภาษาอังกฤษ (20 ข้อ: Vocabulary, Grammar, Conversation, Reading & Writing) ====================
+            // --- Vocabulary (5 ข้อ) ---
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "Which word is closest in meaning to 'diligent'?", choices: ["Lazy", "Hardworking", "Careless", "Angry"], correct: 1, explain: "'Diligent' แปลว่า ขยันหมั่นเพียร มีความหมายใกล้เคียงกับ 'hardworking'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "A person who writes books or stories is an ______.", choices: ["author", "actor", "baker", "pilot"], correct: 0, explain: "'Author' แปลว่า นักเขียนหรือผู้แต่งหนังสือ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "What is the opposite of 'ancient'?", choices: ["Old", "Modern", "Huge", "Quiet"], correct: 1, explain: "'Ancient' แปลว่า โบราณ คำตรงข้ามคือ 'modern' (สมัยใหม่)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "We go to the ______ to borrow books.", choices: ["library", "bakery", "hospital", "stadium"], correct: 0, explain: "'Library' คือ ห้องสมุด ซึ่งเป็นสถานที่ยืมหรืออ่านหนังสือ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "Please ______ the lights before you leave the room.", choices: ["turn off", "look up", "give up", "put on"], correct: 0, explain: "'Turn off' แปลว่า ปิด (ไฟ/เครื่องใช้ไฟฟ้า)" },
+
+            // --- Grammar (5 ข้อ) ---
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "She ______ to school every morning by bus.", choices: ["go", "goes", "going", "went"], correct: 1, explain: "ประธานเอกพจน์บุรุษที่ 3 (She) กับเหตุการณ์ประจำ (every morning) ใช้ Present Simple เติม -es เป็น 'goes'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "There aren't ______ apples left in the basket.", choices: ["much", "any", "some", "an"], correct: 1, explain: "ในประโยคปฏิเสธที่มีคำนามพหูพจน์นับได้ (apples) นิยมใช้ 'any'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "Yesterday, we ______ a great movie at home.", choices: ["watch", "watches", "watched", "watching"], correct: 2, explain: "คำบอกเวลา 'Yesterday' ชี้ถึงอดีต จึงใช้รูปอดีต 'watched'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "This bag is ______ than that one.", choices: ["heavy", "heavier", "heaviest", "more heavy"], correct: 1, explain: "การเปรียบเทียบของ 2 สิ่ง ใช้ขั้นกว่า: คำว่า heavy เปลี่ยน y เป็น i แล้วเติม -er เป็น 'heavier'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "If it rains tomorrow, we ______ indoors.", choices: ["stay", "stayed", "will stay", "staying"], correct: 2, explain: "ประโยคเงื่อนไขแบบที่ 1 (First Conditional) โครงสร้าง If + Present Simple, will + V.1 ใช้ 'will stay'" },
+
+            // --- Conversation (5 ข้อ) ---
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'I have an exam tomorrow.'\nB: '______'", choices: ["Good luck!", "You're welcome.", "Never mind.", "It's my pleasure."], correct: 0, explain: "เมื่อเพื่อนกำลังจะไปสอบ คำอวยพรที่เหมาะสมคือ 'Good luck!' (ขอให้โชคดี!)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Excuse me, where is the post office?'\nB: '______'", choices: ["I'm fine, thanks.", "It's next to the bank.", "Yes, I do.", "See you later."], correct: 1, explain: "เมื่อถูกถามทาง คำตอบที่ตรงประเด็นคือการบอกตำแหน่ง เช่น 'It's next to the bank.'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Thank you so much for your help.'\nB: '______'", choices: ["Don't mention it.", "Help yourself.", "I don't know.", "Take care."], correct: 0, explain: "'Don't mention it.' แปลว่า ไม่เป็นไรเลย ใช้ตอบรับคำขอบคุณ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Would you like some orange juice?'\nB: 'Yes, please. ______'", choices: ["I'm full.", "I'm thirsty.", "I'm sleepy.", "I'm busy."], correct: 1, explain: "'I'm thirsty.' แปลว่า ฉันกระหายน้ำ จึงรับน้ำส้มอย่างเหมาะสม" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'How often do you exercise?'\nB: '______'", choices: ["Three times a week.", "At 7:00 AM.", "In the park.", "With my brother."], correct: 0, explain: "คำถาม 'How often' ถามความถี่ จึงตอบเป็นจำนวนครั้งต่อช่วงเวลา เช่น 'Three times a week.'" },
+
+            // --- Reading & Writing (5 ข้อ) ---
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Read: 'Tom wakes up at 6:00 a.m., waters his plants, and eats breakfast before walking to school.'\nWhat does Tom do right after waking up?", choices: ["Walks to school", "Waters his plants", "Eats breakfast", "Does homework"], correct: 1, explain: "จากประโยค 'wakes up at 6:00 a.m., waters his plants...' สิ่งที่ทำถัดจากการตื่นนอนคือรดน้ำต้นไม้" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Read: 'The library is open from Monday to Saturday, 9:00 a.m. to 5:00 p.m. It is closed on Sundays.'\nWhen can you NOT visit the library?", choices: ["Monday", "Wednesday", "Saturday", "Sunday"], correct: 3, explain: "ข้อความระบุว่า 'It is closed on Sundays.' (ปิดวันอาทิตย์)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Choose the correctly punctuated sentence.", choices: ["where are you going.", "Where are you going?", "where are you going!", "Where are you going."], correct: 1, explain: "ประโยคคำถามขึ้นต้นด้วยตัวพิมพ์ใหญ่และลงท้ายด้วยเครื่องหมายคำถาม (?)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Arrange these words into a correct sentence: (plays / soccer / every / Amin / evening)", choices: ["Amin plays soccer every evening.", "Plays Amin soccer every evening.", "Amin every evening plays soccer.", "Soccer plays Amin every evening."], correct: 0, explain: "ลำดับประโยคบอกเล่ามาตรฐานคือ ประธาน (Amin) + กริยา (plays) + กรรม (soccer) + บอกเวลา (every evening)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Which sentence is best to conclude a short paragraph about healthy eating?", choices: ["Eating balanced meals every day keeps our body strong.", "I forgot my pencil at home.", "The bus arrived late today.", "Blue is my favorite color."], correct: 0, explain: "ประโยคสรุปที่ดีต้องสอดคล้องกับใจความหลักเรื่องการกินอาหารที่มีประโยชน์เพื่อสุขภาพที่แข็งแรง" },
+
+            // ==================== อิสลามศึกษา (20 ข้อ) ====================
+            { subject: "อิสลามศึกษา", q: "หลักศรัทธาในอิสลาม (อัล-อีมาน) มีทั้งหมดกี่ประการ", choices: ["4 ประการ", "5 ประการ", "6 ประการ", "7 ประการ"], correct: 2, explain: "หลักศรัทธา (อัล-อีมาน) มี 6 ประการ ได้แก่ ศรัทธาต่ออัลลอฮฺ มลาอิกะฮฺ คัมภีร์ เราะซูล วันปรโลก และกฎสภาวะกำหนด" },
+            { subject: "อิสลามศึกษา", q: "หลักปฏิบัติในอิสลาม (อัล-อิสลาม) มีทั้งหมดกี่ประการ", choices: ["4 ประการ", "5 ประการ", "6 ประการ", "8 ประการ"], correct: 1, explain: "รากฐานอิสลามมี 5 ประการ คือ กล่าวปฏิญาณ ละหมาด ซะกาต ถือศีลอดเดือนรอมฎอน และทำฮัจญ์สำหรับผู้มีความสามารถ" },
+            { subject: "อิสลามศึกษา", q: "ละหมาดฟัรดูในแต่ละวันมีกี่เวลา และรวมกี่ร็อกอะฮฺ", choices: ["3 เวลา รวม 15 ร็อกอะฮฺ", "5 เวลา รวม 17 ร็อกอะฮฺ", "5 เวลา รวม 19 ร็อกอะฮฺ", "6 เวลา รวม 17 ร็อกอะฮฺ"], correct: 1, explain: "ละหมาดฟัรดู 5 เวลา ได้แก่ ซุบฮิ (2) ซุฮฺริ (4) อัศริ (4) มัฆริบ (3) อิชาอฺ (4) รวมเป็น 17 ร็อกอะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "ซูเราะฮฺใดที่ต้องอ่านในทุกร็อกอะฮฺของการละหมาด", choices: ["อัล-อิคลาศ", "อัล-ฟาติหะฮฺ", "อัน-นาส", "อัล-ฟะลัก"], correct: 1, explain: "การอ่านซูเราะฮฺอัล-ฟาติหะฮฺเป็นรุก่นหนึ่งของการละหมาด จำเป็นต้องอ่านในทุกร็อกอะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "คำว่า 'วะฎูอฺ' (การอาบน้ำละหมาด) มีจุดประสงค์หลักเพื่ออะไร", choices: ["เพื่อความสวยงามเท่านั้น", "เพื่อชำระล้างหะดัษเล็กก่อนละหมาดหรือจับอัล-กุรอาน", "เพื่อคลายร้อนเพียงอย่างเดียว", "เพื่อใช้แทนการอาบน้ำปกติตลอดไป"], correct: 1, explain: "วะฎูอฺเป็นการชำระล้างสิ่งสกปรก/หะดัษเล็กตามเงื่อนไขศาสนบัญญัติก่อนปฏิบัติศาสนกิจ" },
+            { subject: "อิสลามศึกษา", q: "เดือนใดในปฏิทินฮิจเราะฮฺที่มุสลิมถือศีลอดตลอดทั้งเดือน", choices: ["มุหัรรอม", "รอมฎอน", "เชาวาล", "ซุลฮิจญะฮฺ"], correct: 1, explain: "การถือศีลอดในเดือนรอมฎอนเป็นหนึ่งในหลักปฏิบัติ 5 ประการของอิสลาม" },
+            { subject: "อิสลามศึกษา", q: "ซะกาตฟิฏเราะฮฺจะจ่ายในช่วงเวลาใด", choices: ["ต้นเดือนมุหัรรอม", "ก่อนละหมาดอีดิลฟิฏริ", "ช่วงทำฮัจญ์เท่านั้น", "ทุกสิ้นเดือน"], correct: 1, explain: "ซะกาตฟิฏเราะฮฺจ่ายในเดือนรอมฎอนและต้องให้เสร็จสิ้นก่อนการละหมาดอีดิลฟิฏริ" },
+            { subject: "อิสลามศึกษา", q: "คัมภีร์ที่ประทานแก่ท่านนบีมุหัมมัด ศ็อลลัลลอฮุอะลัยฮิวะซัลลัม คือคัมภีร์ใด", choices: ["อัต-เตารอฮฺ", "อัซ-ซะบูร", "อัล-อินญีล", "อัล-กุรอาน"], correct: 3, explain: "อัล-กุรอานเป็นคัมภีร์สุดท้ายที่ประทานแก่ท่านนบีมุหัมมัด ศ็อลลัลลอฮุอะลัยฮิวะซัลลัม" },
+            { subject: "อิสลามศึกษา", q: "มลาอิกะฮฺองค์ใดมีหน้าที่นำวะฮฺยู (โองการ) มาส่งแก่บรรดานบี", choices: ["ญิบรีล", "มีกาอีน", "อิสรอฟีล", "มาลิก"], correct: 0, explain: "มลาอิกะฮฺญิบรีลมีหน้าที่นำวะฮฺยูจากอัลลอฮฺมาสู่นบีและเราะซูล" },
+            { subject: "อิสลามศึกษา", q: "คำทักทายของมุสลิมเมื่อพบกันคือข้อใด", choices: ["อัลฮัมดุลิลลาฮฺ", "อัสสะลามุอะลัยกุม", "ซุบฮานัลลอฮฺ", "มาชาอัลลอฮฺ"], correct: 1, explain: "การกล่าวสลาม 'อัสสะลามุอะลัยกุม' แปลว่า ขอความสันติสุขจงประสบแด่ท่าน" },
+            { subject: "อิสลามศึกษา", q: "คำว่า 'อัลฮัมดุลิลลาฮฺ' มีความหมายว่าอย่างไร", choices: ["ขออภัยโทษต่ออัลลอฮฺ", "มวลการสรรเสริญเป็นกรรมสิทธิ์ของอัลลอฮฺ", "อัลลอฮฺทรงยิ่งใหญ่ที่สุด", "ด้วยพระนามของอัลลอฮฺ"], correct: 1, explain: "'อัลฮัมดุลิลลาฮฺ' ใช้กล่าวขอบคุณและสรรเสริญอัลลอฮฺในทุกสภาวะ" },
+            { subject: "อิสลามศึกษา", q: "นบีท่านใดเป็นผู้สร้างกะอฺบะฮฺร่วมกับบุตรชาย (ท่านนบีอิสมาอีล)", choices: ["นบีอาดัม", "นบีอิบรอฮีม", "นบีมูซา", "นบีอีซา"], correct: 1, explain: "นบีอิบรอฮีมและนบีอิสมาอีลร่วมกันยกฐานะกะอฺบะฮฺที่นครมักกะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "ข้อใดเป็นการปฏิบัติที่ดีต่อบิดามารดาตามหลักอิสลาม", choices: ["พูดจาอ่อนโยนและเชื่อฟังในสิ่งที่ไม่ฝ่าฝืนอัลลอฮฺ", "ขึ้นเสียงเมื่อไม่พอใจ", "ปล่อยให้ท่านลำบากโดยไม่ดูแล", "ลืมขอดุอาอฺให้ท่าน"], correct: 0, explain: "การกตัญญูต่อบิดามารดาเป็นหน้าที่สำคัญมากในอิสลาม ตราบใดที่ไม่ใช่การฝ่าฝืนอัลลอฮฺ" },
+            { subject: "อิสลามศึกษา", q: "น้ำชนิดใดที่ไม่สามารถนำมาใช้อาบน้ำละหมาด (วะฎูอฺ) ได้", choices: ["น้ำฝน", "น้ำทะเล", "น้ำที่เปลี่ยนสี กลิ่น รส เพราะสิ่งสกปรก (นะญิส)", "น้ำบ่อที่สะอาด"], correct: 2, explain: "น้ำที่ปนเปื้อนนะญิสจนเปลี่ยนลักษณะเป็นน้ำนะญิส ไม่สามารถใช้วะฎูอฺได้" },
+            { subject: "อิสลามศึกษา", q: "วันอีดิลอัฎฮา ตรงกับวันที่เท่าใดของเดือนซุลฮิจญะฮฺ", choices: ["วันที่ 1", "วันที่ 9", "วันที่ 10", "วันที่ 27"], correct: 2, explain: "วันอีดิลอัฎฮาตรงกับวันที่ 10 เดือนซุลฮิจญะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "การกล่าว 'บิสมิลลาฮิรเราะหฺมานิรเราะฮีม' มักใช้ในโอกาสใด", choices: ["เมื่อเริ่มต้นทำสิ่งที่ดีและมีประโยชน์", "เมื่อทำผิดพลาด", "เมื่อเห็นสิ่งน่ากลัว", "เมื่อเสร็จสิ้นการละหมาดเท่านั้น"], correct: 0, explain: "การกล่าวบิสมิลลาฮฺเป็นการขอความจำเริญและความช่วยเหลือจากอัลลอฮฺก่อนเริ่มงาน" },
+            { subject: "อิสลามศึกษา", q: "ข้อใดเป็นมารยาทในการอ่านอัล-กุรอาน", choices: ["มีวะฎูอฺและอ่านด้วยความเคารพนอบน้อม", "อ่านไปเล่นเกมไป", "วางคัมภีร์บนพื้น", "อ่านเร่งรีบไม่เว้นวรรค"], correct: 0, explain: "การอ่านอัล-กุรอานควรอยู่ในสภาพสะอาด (มีวะฎูอฺ) สำรวม และให้เกียรติคัมภีร์" },
+            { subject: "อิสลามศึกษา", q: "สัตบุรุษ (ศอดดีก) หมายถึงผู้มีคุณลักษณะเด่นด้านใด", choices: ["ความซื่อสัตย์จริงใจ", "ความโอ้อวด", "ความโกรธง่าย", "ความขี้เกียจ"], correct: 0, explain: "'ศิดดึก' มาจากรากศัพท์ที่แปลว่า ความสัตย์จริงและความซื่อตรง" },
+            { subject: "อิสลามศึกษา", q: "เมื่อมุสลิมกล่าว 'อัสสะลามุอะลัยกุม' ผู้รับฟังควรตอบอย่างไร", choices: ["วะอะลัยกุมุสสะลาม", "อินนาลิลลาฮฺ", "อัสตัฆฟิรุลลาฮฺ", "ซุบฮานัลลอฮฺ"], correct: 0, explain: "ผู้รับสลามควรตอบรับด้วยคำว่า 'วะอะลัยกุมุสสะลาม' (และขอความสันติสุขจงประสบแด่ท่านเช่นกัน)" },
+            { subject: "อิสลามศึกษา", q: "การบริจาคทานด้วยความสมัครใจโดยไม่หวังสิ่งตอบแทนจากมนุษย์เรียกว่าอะไร", choices: ["ศอดะเกาะฮฺ", "ฟิตรียะฮฺ", "มุอัลลัฟ", "ตะยัมมุม"], correct: 0, explain: "'ศอดะเกาะฮฺ' คือการบริจาคทานเพื่อหวังความโปรดปรานจากอัลลอฮฺ รวมถึงคำพูดดีๆ หรือการช่วยเหลือผู้อื่นด้วย" }
+        ];
+
+        const labels = ["ก", "ข", "ค", "ง"];
+        let activeSubject = "all";
+        let filteredList = questions.map((item, idx) => ({ ...item, globalIndex: idx }));
+        let currentPos = 0;
+        const solvedSet = new Set();
+        const wrongAttemptMap = {};
+
+        const filterBar = document.getElementById("filterBar");
+        const progressText = document.getElementById("progressText");
+        const currentIndexLabel = document.getElementById("currentIndexLabel");
+        const progressFill = document.getElementById("progressFill");
+        const qNumber = document.getElementById("qNumber");
+        const qSubject = document.getElementById("qSubject");
+        const qText = document.getElementById("qText");
+        const choicesBox = document.getElementById("choicesBox");
+        const feedbackBox = document.getElementById("feedbackBox");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const summaryCard = document.getElementById("summaryCard");
+        const restartBtn = document.getElementById("restartBtn");
+
+        function updateProgress() {
+            const total = questions.length;
+            const done = solvedSet.size;
+            const pct = Math.round((done / total) * 100);
+            progressText.textContent = `ผ่านแล้ว ${done} / ${total} ข้อ (${pct}%)`;
+            progressFill.style.width = `${pct}%`;
+            currentIndexLabel.textContent = `ข้อที่ ${currentPos + 1} จาก ${filteredList.length}`;
+
+            if (done === total) {
+                summaryCard.classList.add("show");
+            }
+        }
+
+        function renderQuestion() {
+            const item = filteredList[currentPos];
+            const isSolved = solvedSet.has(item.globalIndex);
+            const triedWrong = wrongAttemptMap[item.globalIndex] || new Set();
+
+            qNumber.textContent = `ข้อที่ ${currentPos + 1} (ลำดับรวม #${item.globalIndex + 1})`;
+            qSubject.textContent = item.subject;
+            qText.textContent = item.q;
+            choicesBox.innerHTML = "";
+            feedbackBox.className = "feedback-box";
+            feedbackBox.style.display = "none";
+            feedbackBox.innerHTML = "";
+
+            item.choices.forEach((choiceText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "choice-btn";
+                btn.innerHTML = `<span class="choice-label">${labels[idx]}</span><span>${choiceText}</span>`;
+
+                if (isSolved && idx === item.correct) {
+                    btn.classList.add("correct");
+                    btn.disabled = true;
+                } else if (isSolved) {
+                    btn.disabled = true;
+                } else if (triedWrong.has(idx)) {
+                    btn.classList.add("wrong");
+                }
+
+                btn.addEventListener("click", () => handleSelect(idx, btn));
+                choicesBox.appendChild(btn);
+            });
+
+            if (isSolved) {
+                feedbackBox.className = "feedback-box success";
+                feedbackBox.style.display = "block";
+                feedbackBox.innerHTML = `<strong>✅ ถูกต้อง!</strong><br>${item.explain}`;
+            } else if (triedWrong.size > 0) {
+                feedbackBox.className = "feedback-box error";
+                feedbackBox.style.display = "block";
+                feedbackBox.innerHTML = `<strong>❌ ยังไม่ถูกต้อง ลองใหม่อีกครั้งนะ!</strong><br>เลือกตัวเลือกอื่นเพื่อทบทวนคำตอบครับ`;
+            }
+
+            prevBtn.disabled = currentPos === 0;
+            nextBtn.disabled = currentPos === filteredList.length - 1;
+            updateProgress();
+        }
+
+        function handleSelect(choiceIdx, clickedBtn) {
+            const item = filteredList[currentPos];
+            if (choiceIdx === item.correct) {
+                solvedSet.add(item.globalIndex);
+                const allBtns = choicesBox.querySelectorAll(".choice-btn");
+                allBtns.forEach((b, idx) => {
+                    b.disabled = true;
+                    if (idx === item.correct) {
+                        b.classList.remove("wrong");
+                        b.classList.add("correct");
+                    }
+                });
+                feedbackBox.className = "feedback-box success";
+                feedbackBox.style.display = "block";
+                feedbackBox.innerHTML = `<strong>✅ ถูกต้อง!</strong><br>${item.explain}`;
+                updateProgress();
+            } else {
+                if (!wrongAttemptMap[item.globalIndex]) {
+                    wrongAttemptMap[item.globalIndex] = new Set();
+                }
+                wrongAttemptMap[item.globalIndex].add(choiceIdx);
+                clickedBtn.classList.add("wrong");
+                feedbackBox.className = "feedback-box error";
+                feedbackBox.style.display = "block";
+                feedbackBox.innerHTML = `<strong>❌ คำตอบนี้ยังไม่ถูก ลองใหม่อีกครั้งครับ!</strong><br>ตรวจสอบเงื่อนไขหรือคำศัพท์ในโจทย์อีกครั้งแล้วเลือกใหม่ได้เลย`;
+            }
+        }
+
+        filterBar.addEventListener("click", (e) => {
+            const btn = e.target.closest(".filter-btn");
+            if (!btn) return;
+            activeSubject = btn.dataset.subject;
+            filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            filteredList = questions
+                .map((item, idx) => ({ ...item, globalIndex: idx }))
+                .filter((item) => {
+                    if (activeSubject === "all") return true;
+                    if (activeSubject === "พื้นฐานภาษาอังกฤษ") {
+                        return item.subject.startsWith("พื้นฐานภาษาอังกฤษ");
+                    }
+                    return item.subject === activeSubject;
+                });
+
+            currentPos = 0;
+            renderQuestion();
+        });
+
+        prevBtn.addEventListener("click", () => {
+            if (currentPos > 0) {
+                currentPos--;
+                renderQuestion();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentPos < filteredList.length - 1) {
+                currentPos++;
+                renderQuestion();
+            }
+        });
+
+        restartBtn.addEventListener("click", () => {
+            solvedSet.clear();
+            Object.keys(wrongAttemptMap).forEach((k) => delete wrongAttemptMap[k]);
+            summaryCard.classList.remove("show");
+            currentPos = 0;
+            renderQuestion();
+        });
+
+        renderQuestion();
+    </script>
+</body>
+
+</html>
